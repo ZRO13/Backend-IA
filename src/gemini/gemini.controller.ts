@@ -46,7 +46,7 @@ export class GeminiController {
   }
 
   @Post('basic-prompt')
-    @Auth( ValidRoles.user )
+  @Auth( ValidRoles.user )
   basicPrompt(@Body() basicPromptDto: BasicPromptDto) {
     return this.geminiService.basicPrompt(basicPromptDto);
   }
@@ -103,8 +103,7 @@ export class GeminiController {
   }
 
   @Post('image-generation')
-      @Auth( ValidRoles.superUser )
-
+    @Auth( ValidRoles.superUser )
   @UseInterceptors(FilesInterceptor('files'))
   async imageGeneration(
     @Body() imageGenerationDto: ImageGenerationDto,
